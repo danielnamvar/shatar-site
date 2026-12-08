@@ -43,7 +43,6 @@ a{color:#7A5F36}
     <button type="submit" id="b">Submit Offer</button>
   </form>
   <p class="msg" id="msg" role="status"></p>
-  <p class="note">Offers can also be sent directly to <a href="mailto:daniel@shatar.com?subject=Offer%20for%20Shatar.com">daniel@shatar.com</a>.</p>
 </main>
 <script>
 var f=document.getElementById('f'),b=document.getElementById('b'),msg=document.getElementById('msg');
@@ -59,7 +58,7 @@ f.addEventListener('submit',function(e){
   fetch('https://formsubmit.co/ajax/daniel@shatar.com',{method:'POST',body:d,headers:{Accept:'application/json'}})
     .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
     .then(function(){f.reset();msg.textContent='Thank you. Your offer has been received and you will hear back by email.'})
-    .catch(function(){msg.innerHTML='The offer could not be sent. Please email <a href="mailto:daniel@shatar.com">daniel@shatar.com</a> directly.'})
+    .catch(function(){msg.textContent='The offer could not be sent. Please try again shortly.'})
     .then(function(){b.disabled=false;b.textContent='Submit Offer'});
 });
 </script>
